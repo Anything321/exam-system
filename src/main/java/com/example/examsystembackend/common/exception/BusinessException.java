@@ -6,6 +6,7 @@ import lombok.Getter;
 @Getter
 public class BusinessException extends RuntimeException {
 
+    // 业务异常只表达可预期的业务失败，例如题目不存在、考试已提交、权限不足等。
     private final Integer code;
 
     private final String message;

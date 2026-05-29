@@ -2,6 +2,7 @@ package com.example.examsystembackend.common.context;
 
 public final class UserContext {
 
+    // 每个请求由一个线程处理，用 ThreadLocal 保存当前登录用户，避免前端伪造用户 ID。
     private static final ThreadLocal<LoginUser> USER_HOLDER = new ThreadLocal<>();
 
     private UserContext() {

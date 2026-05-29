@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/admin/exams")
 public class AdminExamController {
 
+    // 管理端考试入口：考试配置、发布结束、成绩记录查看都从这里进入。
     private final ExamService examService;
     private final AdminExamRecordService adminExamRecordService;
 

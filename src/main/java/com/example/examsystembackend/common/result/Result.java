@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Result<T> {
 
+    // 全项目统一响应结构：前端只需要按 code/message/data 处理所有普通接口。
     private Integer code;
 
     private String message;

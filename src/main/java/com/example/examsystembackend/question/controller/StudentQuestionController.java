@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/student/questions")
 public class StudentQuestionController {
 
+    // 学生端只开放题库查看能力，不返回标准答案，避免提前泄题。
     private final QuestionService questionService;
 
     public StudentQuestionController(QuestionService questionService) {

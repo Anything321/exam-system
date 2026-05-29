@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/student/exams")
 public class StudentExamController {
 
+    // 学生考试入口：列表、开始考试、保存答案、提交、查看结果都在这里暴露。
     private final StudentExamService studentExamService;
     private final PaperGenerateService paperGenerateService;
 

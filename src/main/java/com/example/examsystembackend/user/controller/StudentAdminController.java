@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/admin/students")
 public class StudentAdminController {
 
+    // 学生账号由管理员维护，不提供开放注册接口。
     private final StudentAdminService studentAdminService;
 
     public StudentAdminController(StudentAdminService studentAdminService) {

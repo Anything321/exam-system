@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/admin/exams")
 public class AdminExamRecordExportController {
 
+    // 成绩导出直接写 Excel 文件流，因此接口返回 void，不走普通 JSON Result。
     private final AdminExamRecordExportService adminExamRecordExportService;
 
     public AdminExamRecordExportController(AdminExamRecordExportService adminExamRecordExportService) {

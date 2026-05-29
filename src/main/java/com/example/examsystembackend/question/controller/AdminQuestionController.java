@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/admin/questions")
 public class AdminQuestionController {
 
+    // 管理端题库接口：负责题目的增删改查，具体题型校验放在 Service 层。
     private final QuestionService questionService;
 
     public AdminQuestionController(QuestionService questionService) {

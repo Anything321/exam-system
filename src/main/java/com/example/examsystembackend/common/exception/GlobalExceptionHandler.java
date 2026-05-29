@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // 统一把异常转换成 Result，避免 Controller 中重复 try-catch。
     @ExceptionHandler(BusinessException.class)
     public Result<Void> handleBusinessException(BusinessException exception) {
         return Result.fail(exception.getCode(), exception.getMessage());

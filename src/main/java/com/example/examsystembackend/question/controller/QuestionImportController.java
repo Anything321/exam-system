@@ -16,6 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/admin/questions/import")
 public class QuestionImportController {
 
+    // 题目导入接口只处理 Excel 文件和模板下载，导入校验细节放在 Service 层。
     private final QuestionImportService questionImportService;
 
     public QuestionImportController(QuestionImportService questionImportService) {

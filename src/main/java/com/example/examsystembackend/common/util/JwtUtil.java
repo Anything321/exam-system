@@ -14,6 +14,7 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
+    // JWT 中只放必要身份信息，具体用户状态仍然每次请求查数据库确认。
     private static final String USER_ID_CLAIM = "userId";
     private static final String USERNAME_CLAIM = "username";
     private static final String ROLE_CLAIM = "role";

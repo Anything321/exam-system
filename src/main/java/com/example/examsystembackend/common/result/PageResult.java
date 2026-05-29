@@ -11,6 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PageResult<T> {
 
+    // 分页接口统一使用 records + total + pageNum + pageSize，避免各模块返回格式不一致。
     private List<T> records;
 
     private Long total;
