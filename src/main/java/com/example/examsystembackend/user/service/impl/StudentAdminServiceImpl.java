@@ -42,6 +42,7 @@ public class StudentAdminServiceImpl implements StudentAdminService {
                 .eq(SysUser::getRole, UserRoleEnum.STUDENT.name())
                 .like(StringUtils.hasText(queryDTO.getUsername()), SysUser::getUsername, queryDTO.getUsername())
                 .like(StringUtils.hasText(queryDTO.getRealName()), SysUser::getRealName, queryDTO.getRealName())
+                .like(StringUtils.hasText(queryDTO.getStudentNo()), SysUser::getStudentNo, queryDTO.getStudentNo())
                 .eq(queryDTO.getStatus() != null, SysUser::getStatus, queryDTO.getStatus())
                 .orderByDesc(SysUser::getCreateTime);
 
@@ -53,14 +54,19 @@ public class StudentAdminServiceImpl implements StudentAdminService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createStudent(StudentCreateDTO createDTO) {
+        // 学生管理接口只能创建 STUDENT 账号，密码沿用登录模块的 BCrypt 存储方式。
         String username = createDTO.getUsername().trim();
         validateUsernameUnique(username);
+        validateStudentNoUnique(createDTO.getStudentNo(), null);
         validateStatus(createDTO.getStatus());
 
         SysUser student = new SysUser();
         student.setUsername(username);
         student.setPassword(passwordEncoder.encode(resolvePassword(createDTO.getPassword())));
         student.setRealName(createDTO.getRealName().trim());
+        student.setStudentNo(trimToNull(createDTO.getStudentNo()));
+        student.setPhone(trimToNull(createDTO.getPhone()));
+        student.setEmail(trimToNull(createDTO.getEmail()));
         student.setRole(UserRoleEnum.STUDENT.name());
         student.setStatus(createDTO.getStatus() == null ? 1 : createDTO.getStatus());
         student.setDelFlag(0);
@@ -72,11 +78,15 @@ public class StudentAdminServiceImpl implements StudentAdminService {
     @Transactional(rollbackFor = Exception.class)
     public void updateStudent(Long studentId, StudentUpdateDTO updateDTO) {
         SysUser student = requireStudent(studentId);
+        validateStudentNoUnique(updateDTO.getStudentNo(), student.getId());
         validateStatus(updateDTO.getStatus());
 
         SysUser update = new SysUser();
         update.setId(student.getId());
         update.setRealName(updateDTO.getRealName().trim());
+        update.setStudentNo(trimToNull(updateDTO.getStudentNo()));
+        update.setPhone(trimToNull(updateDTO.getPhone()));
+        update.setEmail(trimToNull(updateDTO.getEmail()));
         update.setStatus(updateDTO.getStatus() == null ? student.getStatus() : updateDTO.getStatus());
         sysUserMapper.updateById(update);
     }
@@ -136,6 +146,18 @@ public class StudentAdminServiceImpl implements StudentAdminService {
         }
     }
 
+    private void validateStudentNoUnique(String studentNo, Long excludeId) {
+        if (!StringUtils.hasText(studentNo)) {
+            return;
+        }
+        Long count = sysUserMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getStudentNo, studentNo.trim())
+                .ne(excludeId != null, SysUser::getId, excludeId));
+        if (count != null && count > 0) {
+            throw new BusinessException("学号已存在");
+        }
+    }
+
     private void validateStatus(Integer status) {
         if (status == null) {
             return;
@@ -150,6 +172,10 @@ public class StudentAdminServiceImpl implements StudentAdminService {
             return DEFAULT_PASSWORD;
         }
         return password;
+    }
+
+    private String trimToNull(String value) {
+        return StringUtils.hasText(value) ? value.trim() : null;
     }
 
     private StudentVO toStudentVO(SysUser student) {

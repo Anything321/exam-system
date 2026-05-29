@@ -87,6 +87,7 @@ public class AdminExamRecordServiceImpl implements AdminExamRecordService {
 
     @Override
     public AdminExamRecordDetailVO getRecordDetail(Long recordId) {
+        // 管理端查看答卷详情时只读取快照和已保存的判分结果，不重新判分。
         if (recordId == null) {
             throw new BusinessException("考试记录不存在");
         }

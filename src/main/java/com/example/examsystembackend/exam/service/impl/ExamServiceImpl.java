@@ -147,6 +147,7 @@ public class ExamServiceImpl implements ExamService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void publishExam(Long id) {
+        // 发布前重新校验考试配置和题库数量，保证学生开始考试时能按规则抽到题。
         Exam exam = getExistingExam(id);
         if (!ExamStatusEnum.DRAFT.name().equals(exam.getStatus())) {
             throw new BusinessException("只有草稿考试可以发布");

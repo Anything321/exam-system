@@ -48,6 +48,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
         try {
+            // 在请求进入 Controller 前解析 Bearer Token，并把登录用户放入线程上下文。
             String token = resolveToken(request);
             if (!StringUtils.hasText(token)) {
                 filterChain.doFilter(request, response);

@@ -13,6 +13,12 @@ public class StudentVO {
 
     private String realName;
 
+    private String studentNo;
+
+    private String phone;
+
+    private String email;
+
     private String role;
 
     private Integer status;

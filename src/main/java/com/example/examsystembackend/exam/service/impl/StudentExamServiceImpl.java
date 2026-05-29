@@ -53,6 +53,7 @@ public class StudentExamServiceImpl implements StudentExamService {
 
     @Override
     public PageResult<StudentExamVO> pageExams(StudentExamQueryDTO queryDTO) {
+        // 学生端只展示已发布考试，并结合当前学生的考试记录计算作答状态。
         normalizePage(queryDTO);
         LambdaQueryWrapper<Exam> wrapper = new LambdaQueryWrapper<Exam>()
                 .eq(Exam::getStatus, ExamStatusEnum.PUBLISHED.name())

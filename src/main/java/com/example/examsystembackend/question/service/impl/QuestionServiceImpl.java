@@ -56,6 +56,7 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createQuestion(QuestionCreateDTO createDTO) {
+        // 题目主表和选项表必须一起写入，任一失败都回滚，避免半成品题目。
         QuestionPayload payload = normalizeAndValidate(
                 createDTO.getQuestionType(),
                 createDTO.getDifficulty(),

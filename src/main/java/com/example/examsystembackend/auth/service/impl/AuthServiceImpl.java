@@ -30,6 +30,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginVO login(LoginDTO loginDTO) {
+        // 登录只信任数据库中的用户状态和密码密文，校验通过后再签发 JWT。
         SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getUsername, loginDTO.getUsername())
                 .last("LIMIT 1"));

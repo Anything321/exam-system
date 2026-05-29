@@ -87,6 +87,7 @@ public class PaperGenerateServiceImpl implements PaperGenerateService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public ExamPaperVO startExam(Long examId) {
+        // 开始考试时生成个人试卷快照；已有 DOING 记录时直接返回原试卷，避免重复抽题。
         Long studentId = UserContext.getUserId();
         if (studentId == null) {
             throw new BusinessException("未登录或登录已过期");
@@ -192,6 +193,7 @@ public class PaperGenerateServiceImpl implements PaperGenerateService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public ExamSubmitResultVO submitExam(Long recordId) {
+        // 判分只使用试卷快照中的标准答案，不再查询原题库，保证历史试卷稳定。
         Long studentId = UserContext.getUserId();
         if (studentId == null) {
             throw new BusinessException("未登录或登录已过期");
